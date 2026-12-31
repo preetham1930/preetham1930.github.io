@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarnlight sample site</title><meta name="description" content="A sample site for an apartment developer. Choose a home by its light, its view and its full cost."><meta name="theme-color" content="#0e151b">
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"><meta name="robots" content="noindex"><meta property="og:title" content="Tarnlight: choose a home by its light"><meta property="og:description" content="A sample website by Preetham Kukkadapu. The business is made up."><meta property="og:image" content="https://preetham1930.github.io/assets/share-tarnlight.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"></head>
+<body data-view="building">
+<a class="skip" href="#list">Skip to the list of homes</a>
+<header class="bar"><button class="logo" data-go="building" aria-label="Tarnlight, back to the building">Tarnlight</button>
+<nav aria-label="Main"><button data-go="list">All homes</button><button data-go="compare">Compare <b id="nsaved">0</b></button></nav>
+<div class="side" role="group" aria-label="Whose screen"><button data-go="building" class="buyer">Buyer</button><button data-go="sales" class="team">Sales team</button></div></header>
+<main>
+<section id="stage" aria-label="The building">
+ <canvas id="cv" aria-hidden="true"></canvas><canvas id="sv" aria-hidden="true"></canvas><svg id="hit" aria-label="Homes on the building"></svg><div class="shade"></div>
+ <div class="hello"><h1>Choose your home by its light</h1><p>22 homes on the water. Move the sun, go round the building, pick a home and walk through it.</p><button id="round">See it from every side</button></div><p id="rhint" hidden></p>
+ <div id="tip" role="status"></div>
+</section>
+<section id="home" aria-label="Home" hidden>
+ <div class="look"><canvas id="hc" role="img"></canvas><canvas id="tc" tabindex="0" role="application" aria-label="Walk through the home. Arrow keys turn and walk."></canvas><p id="load" role="status"></p><div id="ring" hidden></div><div id="spots"></div>
+  <div class="modes" role="group" aria-label="How to look at it"><button data-mode="walk">Walk through</button><button data-mode="model">3D model</button><button data-mode="window">All-day view</button></div><button id="wide" aria-pressed="false">Full screen</button>
+  <div class="floors" role="group" aria-label="Same home on another floor"></div><p class="cap" id="cap"></p>
+  <div id="walk"><svg id="plan" role="group" aria-label="Floor plan. Pick a room to walk there."></svg><div class="where"><p id="hint"></p><strong id="rname" role="status"></strong><p id="wcap"></p><div class="rail" aria-hidden="true"><i id="along"></i></div><div class="acts"><button id="next">Next</button><button id="play" aria-pressed="false">Play the walk</button></div></div>
+  <div class="hours" role="group" aria-label="Light"><button data-hour="m">Morning</button><button data-hour="e">Evening</button><button data-hour="night">Night</button></div></div></div>
+ <aside id="facts" tabindex="-1"></aside>
+</section>
+<div id="dial"><div class="seasons" role="group" aria-label="Season"><button data-season="winter">Winter</button><button data-season="spring">Spring</button><button data-season="summer">Summer</button></div>
+ <div class="arc"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="under"/><path id="path"/><line x1="0" x2="1000" y1="78" y2="78"/></svg><i id="sun"></i><input id="time" type="range" min="8" max="20" step="0.05" value="16" aria-label="Time of day"><div class="ticks" aria-hidden="true"><span>8 am</span><span>noon</span><span>4 pm</span><span>8 pm</span></div></div>
+ <div class="now"><strong id="clock"></strong><span id="sunset"></span></div>
+ <div class="want" role="group" aria-label="When do you want sun in the living room?"><span>I want sun in the</span><button data-light="morning">Morning</button><button data-light="evening">Evening</button><span id="count" role="status"></span></div></div>
+<div id="orbit" role="group" aria-label="Go round the building" hidden><div class="rlight" role="group" aria-label="Light"><button data-rl="m">Morning</button><button data-rl="e">Evening</button><button data-rl="night">Night</button></div>
+ <div class="comp"><i id="eye"></i><input id="side" type="range" min="0" max="360" step="3" value="26" aria-label="Which side you see"><div class="ticks" aria-hidden="true"><span>Lake</span><span>Park</span><span>Street</span><span>North lawn</span><span>Lake</span></div></div>
+ <div class="now"><strong id="sname"></strong><span id="scount"></span></div><div class="racts"><button id="turn" aria-pressed="true">Stop turning</button><button id="sunback">Move the sun</button></div></div>
+<section id="list" aria-labelledby="lh"><div class="lh"><h2 id="lh">All 22 homes</h2><p>The full price of every home, sold or not. Sun is direct sun on the living room glass, worked out from the 3D model for <span class="sname"></span>.</p></div><div class="tw"><table><thead><tr><th>Home</th><th>Faces</th><th>Beds</th><th>Size</th><th>Sun a day</th><th>Price</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="compare" hidden aria-labelledby="ch"></section>
+<section id="sales" hidden aria-labelledby="sh"></section>
+</main>
+<footer><p><b>Tarnlight is not a real building.</b> It is a sample made to show what a developer's site can do. Nothing here is for sale, and every price is made up.</p><p>All pictures are computer-generated. Sun times come from the sun's true position over Atlanta, tested against the 3D model of the building, its trees and its neighbours. Clouds are not counted. Loan, tax and fee figures are examples.</p><p><a href="../" style="color:inherit">Made by Preetham Kukkadapu. See more samples</a></p></footer>
+<script src="assets/site.js"></script></body></html>
